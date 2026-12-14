@@ -13,6 +13,7 @@ const projects = defineCollection({
     url: z.string().url().optional(),
     repo: z.string().url().optional(),
     tags: z.array(z.string()).default([]),
+    order: z.number().optional(),
   }),
 });
 

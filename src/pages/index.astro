@@ -4,7 +4,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import "../styles/global.css";
 
-const projects = await getCollection("projects");
+const projects = (await getCollection("projects")).sort(
+  (a, b) => (a.data.order ?? Infinity) - (b.data.order ?? Infinity),
+);
 const description =
   "Maria Warnes is a front end developer with a design background, building clean, accessible and user-focused interfaces.";
 ---
