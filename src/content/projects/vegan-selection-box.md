@@ -7,6 +7,7 @@ imageAlt: "The Vegan Selection Box social preview with colourful wrapped chocola
 url: "https://veganselectionbox.co.uk"
 repo: "https://github.com/mariawarnes/vegan-chocolate-tub"
 order: 2
+category: "Website"
 tags:
   - JavaScript
   - Node.js

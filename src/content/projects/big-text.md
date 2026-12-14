@@ -7,6 +7,7 @@ imageAlt: "Big Text title card with a small letter A growing into a large one, l
 url: "https://www.nexusmods.com/skyrimspecialedition/mods/194591"
 repo: "https://github.com/mariawarnes/big-text"
 order: 7
+category: "Skyrim mod"
 tags:
   - C++
   - SKSE

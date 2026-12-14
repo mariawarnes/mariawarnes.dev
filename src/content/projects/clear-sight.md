@@ -7,6 +7,7 @@ imageAlt: "Clear Sight title card with a blue ally and a red enemy in front of a
 url: "https://www.nexusmods.com/skyrimspecialedition/mods/193217"
 repo: "https://github.com/mariawarnes/clear-sight"
 order: 9
+category: "Skyrim mod"
 tags:
   - C++
   - SKSE

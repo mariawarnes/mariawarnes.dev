@@ -7,6 +7,7 @@ imageAlt: "Easy Steer title card with a Dragonborn silhouette and a curved arrow
 url: "https://www.nexusmods.com/skyrimspecialedition/mods/193489"
 repo: "https://github.com/mariawarnes/easy-steer"
 order: 8
+category: "Skyrim mod"
 tags:
   - C++
   - SKSE

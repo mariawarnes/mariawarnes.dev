@@ -2,10 +2,24 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import SiteHeader from "../components/SiteHeader.astro";
-import { getSortedProjects } from "../lib/projects";
+import { getSortedProjects, techTags } from "../lib/projects";
 import "../styles/global.css";
 
 const projects = await getSortedProjects();
+const categories = [...new Set(projects.map((p) => p.data.category))];
+const tagCounts = new Map<string, number>();
+for (const project of projects) {
+  for (const tag of techTags(project)) {
+    tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+  }
+}
+const technologies = [...tagCounts.entries()]
+  .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+  .map(([tag]) => tag);
+const categoryLabels: Record<string, string> = {
+  Website: "Websites",
+  "Skyrim mod": "Skyrim mods",
+};
 const description =
   "Maria Warnes is a front end developer with a design background, building clean, accessible and user-focused interfaces.";
 ---
@@ -29,11 +43,174 @@ const description =
         </p>
       </section>
       <section id="projects">
-        <h3 class="text-2xl md:text-3xl mb-6 md:mb-10">Projects</h3>
-        <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+        <h3 class="text-2xl md:text-3xl mb-6">Projects</h3>
+        <form
+          id="project-filters"
+          class="mb-6 md:mb-8 grid grid-cols-2 gap-4 md:grid-cols-[minmax(0,1fr)_auto_auto] md:items-end"
+          role="search"
+          aria-label="Filter projects"
+          hidden
+        >
+          <label
+            class="col-span-2 md:col-span-1 flex flex-col gap-1 text-sm font-light text-taupe-600"
+          >
+            Search
+            <input
+              type="search"
+              name="q"
+              placeholder="Try “accessibility” or “React”"
+              autocomplete="off"
+              class="w-full rounded border border-taupe-300 bg-taupe-50 px-3 py-2 text-base text-taupe-800 placeholder:text-taupe-400 focus:border-taupe-500 focus:outline-none focus:ring-2 focus:ring-taupe-300"
+            />
+          </label>
+          <label class="flex flex-col gap-1 text-sm font-light text-taupe-600">
+            Technology
+            <select
+              name="tag"
+              class="rounded border border-taupe-300 bg-taupe-50 px-3 py-2 text-base text-taupe-800 focus:border-taupe-500 focus:outline-none focus:ring-2 focus:ring-taupe-300"
+            >
+              <option value="">Any technology</option>
+              {technologies.map((tag) => <option value={tag}>{tag}</option>)}
+            </select>
+          </label>
+          <label class="flex flex-col gap-1 text-sm font-light text-taupe-600">
+            AI use
+            <select
+              name="ai"
+              class="rounded border border-taupe-300 bg-taupe-50 px-3 py-2 text-base text-taupe-800 focus:border-taupe-500 focus:outline-none focus:ring-2 focus:ring-taupe-300"
+            >
+              <option value="">Any</option>
+              <option value="AI generated">AI generated</option>
+              <option value="AI assisted">AI assisted</option>
+              <option value="none">No AI</option>
+            </select>
+          </label>
+          <fieldset class="col-span-2 md:col-span-3 flex flex-wrap items-center gap-2">
+            <legend class="sr-only">Project type</legend>
+            {
+              [["", "All"], ...categories.map((c) => [c, categoryLabels[c] ?? c])].map(
+                ([value, label]) => (
+                  <label class="cursor-pointer">
+                    <input
+                      type="radio"
+                      name="type"
+                      value={value}
+                      checked={value === ""}
+                      class="peer sr-only"
+                    />
+                    <span class="inline-block rounded-full border border-taupe-300 px-4 py-1.5 text-sm font-light text-taupe-600 transition peer-checked:border-taupe-800 peer-checked:bg-taupe-800 peer-checked:text-taupe-50 peer-focus-visible:ring-2 peer-focus-visible:ring-taupe-500 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-taupe-100 hover:border-taupe-500">
+                      {label}
+                    </span>
+                  </label>
+                ),
+              )
+            }
+            <button
+              type="reset"
+              class="ml-auto text-sm font-light text-taupe-600 underline decoration-taupe-300 underline-offset-4 hover:text-taupe-800"
+            >
+              Clear filters
+            </button>
+          </fieldset>
+        </form>
+        <p
+          id="project-count"
+          class="mb-6 text-sm"
+          aria-live="polite"
+          hidden
+        >
+        </p>
+        <ul class="grid gap-8 md:gap-10 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((project) => <ProjectCard project={project} />)}
+        </ul>
+        <div id="no-results" class="py-16 text-center" hidden>
+          <p>No projects match those filters.</p>
+          <button
+            type="button"
+            id="no-results-clear"
+            class="mt-4 rounded border border-taupe-400 px-4 py-2 text-sm font-light text-taupe-800 hover:bg-taupe-200"
+          >
+            Clear filters
+          </button>
         </div>
       </section>
     </div>
   </main>
 </BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#project-filters");
+  const count = document.querySelector<HTMLElement>("#project-count");
+  const empty = document.querySelector<HTMLElement>("#no-results");
+  const cards = [...document.querySelectorAll<HTMLElement>("[data-project]")];
+
+  if (form && count && empty) {
+    const total = cards.length;
+    const fields = ["q", "tag", "ai", "type"] as const;
+
+    // Restore filters from the URL, so a filtered view can be shared.
+    const params = new URLSearchParams(location.search);
+    for (const name of fields) {
+      const value = params.get(name);
+      if (value === null) continue;
+      const field = form.elements.namedItem(name);
+      if (field instanceof RadioNodeList) field.value = value;
+      else if (field instanceof HTMLInputElement || field instanceof HTMLSelectElement)
+        field.value = value;
+    }
+
+    const apply = (updateUrl = true) => {
+      const data = new FormData(form);
+      const q = String(data.get("q") ?? "").trim().toLowerCase();
+      const tag = String(data.get("tag") ?? "");
+      const ai = String(data.get("ai") ?? "");
+      const type = String(data.get("type") ?? "");
+      const words = q.split(/\s+/).filter(Boolean);
+
+      let shown = 0;
+      for (const card of cards) {
+        const { search = "", category, tags = "[]", ai: cardAi } = card.dataset;
+        const match =
+          words.every((word) => search.includes(word)) &&
+          (!tag || (JSON.parse(tags) as string[]).includes(tag)) &&
+          (!ai || cardAi === ai) &&
+          (!type || category === type);
+        card.hidden = !match;
+        if (match) shown++;
+      }
+
+      count.textContent =
+        shown === total
+          ? `Showing all ${total} projects`
+          : `Showing ${shown} of ${total} projects`;
+      empty.hidden = shown > 0;
+
+      if (!updateUrl) return;
+      const next = new URLSearchParams();
+      for (const name of fields) {
+        const value = String(data.get(name) ?? "").trim();
+        if (value) next.set(name, value);
+      }
+      const query = next.toString();
+      history.replaceState(
+        null,
+        "",
+        `${location.pathname}${query ? `?${query}` : ""}${location.hash}`,
+      );
+    };
+
+    form.addEventListener("input", () => apply());
+    form.addEventListener("change", () => apply());
+    form.addEventListener("submit", (event) => event.preventDefault());
+    // Wait for the reset to clear the fields before filtering again.
+    form.addEventListener("reset", () => setTimeout(() => apply()));
+    document.querySelector("#no-results-clear")?.addEventListener("click", () => {
+      form.reset();
+      form.querySelector<HTMLInputElement>("input[name=q]")?.focus();
+    });
+
+    form.hidden = false;
+    count.hidden = false;
+    apply(false);
+  }
+</script>

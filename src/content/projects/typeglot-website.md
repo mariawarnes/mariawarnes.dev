@@ -7,6 +7,7 @@ imageAlt: "Typeglot social preview showing the headline 'Every message is practi
 url: "https://typeglot.app"
 repo: "https://github.com/mariawarnes/typeglot-web"
 order: 1
+category: "Website"
 tags:
   - HTML
   - CSS

@@ -6,6 +6,7 @@ image: "/images/fear-free.webp"
 imageAlt: "Fear Free title card showing a wolf silhouette swapping into a deer"
 url: "https://www.nexusmods.com/skyrimspecialedition/mods/195546"
 order: 12
+category: "Skyrim mod"
 tags:
   - Python
   - SkyPatcher
