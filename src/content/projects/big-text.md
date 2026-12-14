@@ -4,6 +4,7 @@ slug: "big-text"
 summary: "Accessibility mod for Skyrim that enlarges interface text from 100% to 250%, with separate settings for books, dialogue, menus and SkyUI."
 image: "/images/big-text.webp"
 imageAlt: "Big Text title card showing the letter A growing in size, labelled adjustable UI text"
+url: "https://www.nexusmods.com/skyrimspecialedition/mods/194591"
 repo: "https://github.com/mariawarnes/big-text"
 order: 7
 tags:
