@@ -8,7 +8,10 @@ const projects = defineCollection({
     title: z.string(),
     slug: z.string().optional(),
     summary: z.string(),
+    /** A local path or a hotlinked URL, such as the project's og:image. */
     image: z.string(),
+    /** Local copy shown if a hotlinked image fails to load. */
+    fallbackImage: z.string().optional(),
     imageAlt: z.string(),
     url: z.string().url().optional(),
     repo: z.string().url().optional(),
