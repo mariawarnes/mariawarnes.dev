@@ -17,6 +17,7 @@ const technologies = [...tagCounts.entries()]
   .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
   .map(([tag]) => tag);
 const categoryLabels: Record<string, string> = {
+  App: "Apps",
   Website: "Websites",
   "Skyrim mod": "Skyrim mods",
 };
