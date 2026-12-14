@@ -7,6 +7,11 @@ interface Props {
 const { isHome = false } = Astro.props;
 ---
 
+<a
+  href="#main"
+  class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-taupe-800 focus:px-4 focus:py-2 focus:text-sm focus:text-taupe-50"
+  >Skip to main content</a
+>
 <header>
   <div
     class="mx-auto max-w-360 p-6 md:p-10 flex items-center justify-between flex-row"

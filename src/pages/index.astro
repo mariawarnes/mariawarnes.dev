@@ -33,7 +33,7 @@ const description =
   bodyClass="bg-taupe-100"
 >
   <SiteHeader isHome />
-  <main>
+  <main id="main">
     <div class="mx-auto max-w-360 p-6 md:p-10">
       <section class="min-h-100 md:min-h-140 flex justify-center flex-col">
         <h2 class="max-w-xl text-4xl md:text-6xl">
@@ -63,7 +63,7 @@ const description =
               name="q"
               placeholder="Try “keyboard” or “React”"
               autocomplete="off"
-              class="w-full rounded border border-taupe-300 bg-taupe-50 px-3 py-2 text-base text-taupe-800 placeholder:text-taupe-400 focus:border-taupe-500 focus:outline-none focus:ring-2 focus:ring-taupe-300"
+              class="w-full rounded border border-taupe-300 bg-taupe-50 px-3 py-2 text-base text-taupe-800 placeholder:text-taupe-500 focus:border-taupe-500 focus:outline-none focus:ring-2 focus:ring-taupe-300"
             />
           </label>
           <label class="flex flex-col gap-1 text-sm font-light text-taupe-600">
@@ -222,7 +222,8 @@ const description =
     });
 
     form.hidden = false;
-    count.hidden = false;
+    // Fill in the count before revealing it, so it isn't announced on load.
     apply(false);
+    count.hidden = false;
   }
 </script>

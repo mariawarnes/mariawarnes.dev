@@ -28,7 +28,7 @@ You type in the language you're learning, and the app you're typing in receives 
 - A direct mode lets you type in your own language and see it in the language you're learning
 - Password, email, URL and number fields are never translated
 
-## The website
+### The website
 
 The promotional site at typeglot.app is a single static page with no build step, hosted on GitHub Pages. It has cycling languages, a keyboard picker, a demo video with a pause control, a sticky mobile bar and a waitlist for Android and iPhone.
 
