@@ -7,6 +7,7 @@ imageAlt: "Less Clutter title card with a mug, goblet, candlestick and bowl bein
 url: "https://www.nexusmods.com/skyrimspecialedition/mods/194602"
 repo: "https://github.com/mariawarnes/less-clutter"
 order: 10
+category: "Skyrim mod"
 tags:
   - C++
   - SKSE

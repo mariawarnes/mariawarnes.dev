@@ -7,6 +7,7 @@ imageAlt: "Sound Sight title card with curved sound arcs pointing towards a spee
 url: "https://www.nexusmods.com/skyrimspecialedition/mods/193073"
 repo: "https://github.com/mariawarnes/skyrim-soundsight"
 order: 6
+category: "Skyrim mod"
 tags:
   - C++
   - SKSE

@@ -14,6 +14,7 @@ const projects = defineCollection({
     repo: z.string().url().optional(),
     tags: z.array(z.string()).default([]),
     order: z.number().optional(),
+    category: z.enum(["Website", "Skyrim mod"]),
   }),
 });
 
