@@ -1,0 +1,17 @@
+---
+interface Props {
+  category: string;
+  themes: string[];
+}
+
+const { category, themes } = Astro.props;
+---
+
+<!-- Screen readers get "App, Languages" instead of the uppercase type and
+     "middle dot" separators shown on screen. -->
+<span class="sr-only">{[category, ...themes].join(", ")}</span>
+<span aria-hidden="true"
+  ><span class="uppercase tracking-wider">{category}</span>{
+    themes.map((theme) => ` · ${theme}`)
+  }</span
+>

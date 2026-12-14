@@ -5,9 +5,11 @@ interface Props {
   project: Project;
   class?: string;
   loading?: "lazy" | "eager";
+  /** Hide from screen readers when the title and summary already describe it. */
+  decorative?: boolean;
 }
 
-const { project, class: className, loading = "lazy" } = Astro.props;
+const { project, class: className, loading = "lazy", decorative = false } = Astro.props;
 const { image, imageAlt, fallbackImage } = project.data;
 const isRemote = /^https?:\/\//.test(image);
 // Hotlinked images fall back to the local copy if the source is unavailable.
@@ -19,7 +21,7 @@ const onerror =
 
 <img
   src={image}
-  alt={imageAlt}
+  alt={decorative ? "" : imageAlt}
   width="1200"
   height="630"
   loading={loading}
