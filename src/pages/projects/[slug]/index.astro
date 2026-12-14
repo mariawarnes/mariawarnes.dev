@@ -3,8 +3,10 @@ import { render } from "astro:content";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import SiteHeader from "../../../components/SiteHeader.astro";
 import ProjectImage from "../../../components/ProjectImage.astro";
+import LivePreview from "../../../components/LivePreview.astro";
 import {
   getSortedProjects,
+  hasLivePreview,
   liveLinkLabel,
   projectSlug,
   type Project,
@@ -32,6 +34,7 @@ interface Props {
 
 const { project, previous, next } = Astro.props;
 const { Content } = await render(project);
+const preview = hasLivePreview(project);
 const { title, summary, image, tags, url, repo, category, themes } = project.data;
 const projectUrl = new URL(Astro.url.pathname, Astro.site).toString();
 const structuredData = {
@@ -60,7 +63,12 @@ const structuredData = {
       <a class="inline-block text-sm font-light mb-8 md:mb-12" href="/#projects"
         >← All projects</a
       >
-      <div class="grid gap-10 lg:grid-cols-2 lg:items-center">
+      <div
+        class:list={[
+          "grid gap-10 lg:items-center",
+          preview ? "lg:grid-cols-[minmax(0,1fr)_auto]" : "lg:grid-cols-2",
+        ]}
+      >
         <div>
           <p class="mb-4 text-xs text-taupe-500">
             <span class="uppercase tracking-wider">{category}</span>
@@ -101,11 +109,13 @@ const structuredData = {
             )
           }
         </div>
-        <ProjectImage
-          project={project}
-          loading="eager"
-          class="rounded shadow"
-        />
+        {
+          preview && url ? (
+            <LivePreview url={url} title={title} />
+          ) : (
+            <ProjectImage project={project} loading="eager" class="rounded shadow" />
+          )
+        }
       </div>
       <section
         class="max-w-2xl mt-12 md:mt-16 [&_p]:mt-4 [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:pl-5 [&_li]:mt-1 [&_li]:font-light [&_li]:text-taupe-600 [&_h2]:text-2xl [&_h2]:mt-10 [&_a]:underline"
