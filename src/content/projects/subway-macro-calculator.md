@@ -11,6 +11,7 @@ tags:
   - React
   - Typescript
   - Tailwind
+  - AI assisted
 ---
 
 A short optional body can go here later if you want a project detail page.
