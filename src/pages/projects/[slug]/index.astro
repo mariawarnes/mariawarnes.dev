@@ -3,8 +3,10 @@ import { render } from "astro:content";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import SiteHeader from "../../../components/SiteHeader.astro";
 import ProjectImage from "../../../components/ProjectImage.astro";
+import LivePreview from "../../../components/LivePreview.astro";
 import {
   getSortedProjects,
+  hasLivePreview,
   liveLinkLabel,
   projectSlug,
   type Project,
@@ -32,6 +34,7 @@ interface Props {
 
 const { project, previous, next } = Astro.props;
 const { Content } = await render(project);
+const preview = hasLivePreview(project);
 const { title, summary, image, tags, url, repo, category, themes } = project.data;
 const projectUrl = new URL(Astro.url.pathname, Astro.site).toString();
 const structuredData = {
@@ -107,15 +110,29 @@ const structuredData = {
           class="rounded shadow"
         />
       </div>
-      <section
-        class="max-w-2xl mt-12 md:mt-16 [&_p]:mt-4 [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:pl-5 [&_li]:mt-1 [&_li]:font-light [&_li]:text-taupe-600 [&_h2]:text-2xl [&_h2]:mt-10 [&_a]:underline"
-        aria-labelledby="about-heading"
+      <div
+        class:list={[
+          "mt-12 md:mt-16 grid gap-12",
+          preview && "lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start",
+        ]}
       >
-        <h2 id="about-heading" class="text-2xl md:text-3xl">
-          About the project
-        </h2>
-        <Content />
-      </section>
+        <section
+          class="max-w-2xl [&_p]:mt-4 [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:pl-5 [&_li]:mt-1 [&_li]:font-light [&_li]:text-taupe-600 [&_h2]:text-2xl [&_h2]:mt-10 [&_a]:underline"
+          aria-labelledby="about-heading"
+        >
+          <h2 id="about-heading" class="text-2xl md:text-3xl">
+            About the project
+          </h2>
+          <Content />
+        </section>
+        {
+          preview && url && (
+            <div class="lg:sticky lg:top-10">
+              <LivePreview url={url} title={title} />
+            </div>
+          )
+        }
+      </div>
       <nav
         aria-label="More projects"
         class="flex flex-wrap justify-between gap-6 mt-16 pt-8 border-t border-taupe-300"

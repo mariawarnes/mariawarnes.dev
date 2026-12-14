@@ -1,0 +1,32 @@
+---
+interface Props {
+  url: string;
+  title: string;
+}
+
+const { url, title } = Astro.props;
+---
+
+<figure class="mx-auto w-full max-w-[410px]">
+  <div
+    class="rounded-[2.75rem] bg-taupe-800 p-2.5 shadow-xl ring-1 ring-taupe-900/10"
+  >
+    <iframe
+      src={url}
+      title={`Live mobile preview of ${title}`}
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
+      class="block aspect-390/760 w-full rounded-[2.25rem] bg-white"></iframe>
+  </div>
+  <figcaption class="mt-4 text-center text-sm font-light text-taupe-600">
+    Live mobile preview.
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener"
+      class="underline decoration-taupe-300 underline-offset-4 hover:text-taupe-800"
+      >Open in a new tab<span class="sr-only"> (opens a new tab)</span></a
+    >
+  </figcaption>
+</figure>

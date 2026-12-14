@@ -14,6 +14,8 @@ const projects = defineCollection({
     fallbackImage: z.string().optional(),
     imageAlt: z.string(),
     url: z.string().url().optional(),
+    /** Show the live site in a phone frame. Defaults to on for apps and websites with a url. */
+    livePreview: z.boolean().optional(),
     repo: z.string().url().optional(),
     tags: z.array(z.string()).default([]),
     order: z.number().optional(),

@@ -33,3 +33,11 @@ export function techTags(project: Project): string[] {
     (tag) => !(AI_TAGS as readonly string[]).includes(tag),
   );
 }
+
+/** Whether the project page should embed the live site in a phone frame. */
+export function hasLivePreview(project: Project): boolean {
+  const { url, category, livePreview } = project.data;
+  if (!url) return false;
+  if (livePreview !== undefined) return livePreview;
+  return category !== "Skyrim mod" && !new URL(url).hostname.endsWith("nexusmods.com");
+}
