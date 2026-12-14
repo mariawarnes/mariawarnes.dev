@@ -1,4 +1,6 @@
 ---
+import ThemeSwitcher from "./ThemeSwitcher.astro";
+
 interface Props {
   /** The homepage uses the name as its h1; other pages link it home. */
   isHome?: boolean;
@@ -14,20 +16,20 @@ const { isHome = false } = Astro.props;
 >
 <header>
   <div
-    class="mx-auto max-w-360 p-6 md:p-10 flex items-center justify-between flex-row"
+    class="mx-auto max-w-360 p-6 md:p-10 grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-4 md:flex"
   >
     {
       isHome ? (
-        <h1>Maria Warnes</h1>
+        <h1 class="shrink-0">Maria Warnes</h1>
       ) : (
-        <a class="text-taupe-800 font-light" href="/">
+        <a class="shrink-0 text-taupe-800 font-light" href="/">
           Maria Warnes
         </a>
       )
     }
     <nav
       aria-label="Contact and social links"
-      class="flex flex-wrap items-center justify-end gap-4"
+      class="col-span-2 row-start-2 flex flex-wrap items-center gap-4 md:ml-auto"
     >
       <a class="text-sm font-light" href="mailto:maria.l.warnes@gmail.com"
         >Email</a
@@ -48,5 +50,6 @@ const { isHome = false } = Astro.props;
         rel="me">CodePen</a
       >
     </nav>
+    <ThemeSwitcher />
   </div>
 </header>
