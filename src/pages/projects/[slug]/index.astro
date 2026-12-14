@@ -4,6 +4,7 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import SiteHeader from "../../../components/SiteHeader.astro";
 import ProjectImage from "../../../components/ProjectImage.astro";
 import LivePreview from "../../../components/LivePreview.astro";
+import ProjectMeta from "../../../components/ProjectMeta.astro";
 import {
   getSortedProjects,
   hasLivePreview,
@@ -59,7 +60,10 @@ const structuredData = {
 >
   <SiteHeader />
   <main id="main">
-    <article class="mx-auto max-w-360 p-6 md:p-10">
+    <article
+      class="mx-auto max-w-360 p-6 md:p-10"
+      aria-labelledby="project-title"
+    >
       <a class="inline-block text-sm font-light mb-8 md:mb-12" href="/#projects"
         ><span aria-hidden="true">← </span>All projects</a
       >
@@ -69,12 +73,11 @@ const structuredData = {
           preview ? "lg:grid-cols-[minmax(0,1fr)_auto]" : "lg:grid-cols-2",
         ]}
       >
-        <div>
-          <p class="mb-4 text-xs text-taupe-600">
-            <span class="uppercase tracking-wider">{category}</span>
-            {themes.map((theme) => <span> · {theme}</span>)}
+        <div class="flex flex-col">
+          <h1 id="project-title" class="text-4xl md:text-5xl">{title}</h1>
+          <p class="-order-1 mb-4 text-xs text-taupe-600">
+            <ProjectMeta category={category} themes={themes} />
           </p>
-          <h1 class="text-4xl md:text-5xl">{title}</h1>
           <div class="w-12 h-0.5 my-8 bg-taupe-400"></div>
           <p class="max-w-xl">{summary}</p>
           <ul class="flex flex-wrap gap-2 mt-6" aria-label="Tags">

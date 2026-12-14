@@ -46,7 +46,7 @@ const description =
         </p>
       </section>
       <section id="projects">
-        <h3 class="text-2xl md:text-3xl mb-6">Projects</h3>
+        <h3 id="projects-heading" class="text-2xl md:text-3xl mb-6">Projects</h3>
         <form
           id="project-filters"
           class="mb-6 md:mb-8 grid grid-cols-2 gap-4 md:grid-cols-[minmax(0,1fr)_auto_auto] md:items-end"
@@ -117,14 +117,13 @@ const description =
             </div>
           </div>
         </form>
-        <p
-          id="project-count"
-          class="mb-6 text-sm"
-          aria-live="polite"
-          hidden
+        <p id="project-count" class="mb-6 text-sm" hidden></p>
+        <!-- Announces results once typing or clicking pauses, not on every keystroke. -->
+        <p id="project-status" class="sr-only" role="status"></p>
+        <ul
+          class="grid gap-8 md:gap-10 sm:grid-cols-2 lg:grid-cols-3"
+          aria-labelledby="projects-heading"
         >
-        </p>
-        <ul class="grid gap-8 md:gap-10 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((project) => <ProjectCard project={project} />)}
         </ul>
         <div id="no-results" class="py-16 text-center" hidden>
@@ -146,9 +145,11 @@ const description =
   const form = document.querySelector<HTMLFormElement>("#project-filters");
   const count = document.querySelector<HTMLElement>("#project-count");
   const empty = document.querySelector<HTMLElement>("#no-results");
+  const status = document.querySelector<HTMLElement>("#project-status");
   const cards = [...document.querySelectorAll<HTMLElement>("[data-project]")];
 
-  if (form && count && empty) {
+  if (form && count && empty && status) {
+    let announceTimer: ReturnType<typeof setTimeout> | undefined;
     const total = cards.length;
     const fields = ["q", "tag", "ai", "type", "theme"] as const;
 
@@ -198,6 +199,13 @@ const description =
       empty.hidden = shown > 0;
 
       if (!updateUrl) return;
+      clearTimeout(announceTimer);
+      announceTimer = setTimeout(() => {
+        status.textContent =
+          shown === 0
+            ? "No projects match those filters."
+            : count.textContent ?? "";
+      }, 600);
       const next = new URLSearchParams();
       for (const name of fields) {
         const value = String(data.get(name) ?? "").trim();
@@ -222,7 +230,6 @@ const description =
     });
 
     form.hidden = false;
-    // Fill in the count before revealing it, so it isn't announced on load.
     apply(false);
     count.hidden = false;
   }
