@@ -2,8 +2,9 @@
 title: "Video Game Accessibility Guidelines"
 slug: "video-game-accessibility-guidelines"
 summary: "A checklist of common game accessibility barriers and the features that solve them, with accessibility scores for individual games."
-image: "/images/vgag.webp"
-imageAlt: "Video Game Accessibility Guidelines page showing a contents list and the first guideline, Readable text"
+image: "https://mariawarnes.github.io/video-game-accessibility-guidelines/img/og-image.png"
+fallbackImage: "/images/vgag.webp"
+imageAlt: "Video Game Accessibility Guidelines social preview: accessibility scores for popular games, showing the top three games with their score bars"
 url: "https://mariawarnes.github.io/video-game-accessibility-guidelines/"
 repo: "https://github.com/mariawarnes/video-game-accessibility-guidelines"
 order: 5
