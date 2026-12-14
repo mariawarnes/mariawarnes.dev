@@ -4,6 +4,7 @@ slug: "clear-sight"
 summary: "High contrast accessibility mod for Skyrim that makes enemies, allies and quest targets stand out from the world."
 image: "/images/clear-sight.webp"
 imageAlt: "Clear Sight title card with a blue ally and a red enemy in front of a glowing yellow doorway"
+url: "https://www.nexusmods.com/skyrimspecialedition/mods/193217"
 repo: "https://github.com/mariawarnes/clear-sight"
 order: 9
 tags:
