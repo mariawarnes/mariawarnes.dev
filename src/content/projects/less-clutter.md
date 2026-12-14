@@ -3,7 +3,7 @@ title: "Less Clutter"
 slug: "less-clutter"
 summary: "SKSE plugin for Skyrim that removes, or locks in place, useless items and empty containers from the world."
 image: "/images/less-clutter.webp"
-imageAlt: "Less Clutter title card: removes useless items and empty containers in Skyrim SE"
+imageAlt: "Less Clutter title card with a mug, goblet, candlestick and bowl being cleared from a shelf"
 url: "https://www.nexusmods.com/skyrimspecialedition/mods/194602"
 repo: "https://github.com/mariawarnes/less-clutter"
 order: 10

@@ -1,14 +1,13 @@
 ---
-import type { CollectionEntry } from "astro:content";
+import { liveLinkLabel, projectSlug, type Project } from "../lib/projects";
 
-type Project = {
-  project: CollectionEntry<"projects">;
-};
+interface Props {
+  project: Project;
+}
 
-const { project } = Astro.props as Project;
+const { project } = Astro.props;
 const { image, imageAlt, title, summary, url, tags } = project.data;
-const slug = project.data.slug ?? project.id.replace(/\.(md|mdx)$/, "");
-const projectPath = `/projects/${slug}/`;
+const projectPath = `/projects/${projectSlug(project)}/`;
 ---
 
 <div class="rounded shadow overflow-hidden">
@@ -35,7 +34,7 @@ const projectPath = `/projects/${slug}/`;
     {
       url && (
         <a class="inline-block text-sm font-light mt-4" href={url}>
-          View live project
+          {liveLinkLabel(url)}
         </a>
       )
     }
