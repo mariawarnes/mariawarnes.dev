@@ -1,5 +1,72 @@
 @import "tailwindcss";
 
+/*
+ * Colour themes. Every colour on the site comes from the taupe scale, so dark
+ * mode swaps the scale: low numbers stay the surfaces and high numbers the
+ * text, but surfaces turn dark and text turns light. Components need no
+ * dark: classes.
+ *
+ * The theme follows the system setting unless someone picks Light or Dark
+ * (stored in localStorage and set as data-theme on <html> before paint).
+ */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+}
+
+@theme {
+  /* The phone frame around live previews stays dark in both themes. */
+  --color-phone: oklch(26.8% 0.011 36.5);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --color-taupe-50: oklch(25.5% 0.01 40);
+    --color-taupe-100: oklch(20.5% 0.008 43);
+    --color-taupe-200: oklch(31% 0.012 38);
+    --color-taupe-300: oklch(39% 0.014 38);
+    --color-taupe-400: oklch(52% 0.018 41);
+    --color-taupe-500: oklch(66% 0.016 42);
+    --color-taupe-600: oklch(78% 0.01 40);
+    --color-taupe-700: oklch(85% 0.007 39);
+    --color-taupe-800: oklch(93% 0.004 35);
+    --color-taupe-900: oklch(96% 0.002 20);
+    --color-taupe-950: oklch(98.6% 0.002 68);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --color-taupe-50: oklch(25.5% 0.01 40);
+      --color-taupe-100: oklch(20.5% 0.008 43);
+      --color-taupe-200: oklch(31% 0.012 38);
+      --color-taupe-300: oklch(39% 0.014 38);
+      --color-taupe-400: oklch(52% 0.018 41);
+      --color-taupe-500: oklch(66% 0.016 42);
+      --color-taupe-600: oklch(78% 0.01 40);
+      --color-taupe-700: oklch(85% 0.007 39);
+      --color-taupe-800: oklch(93% 0.004 35);
+      --color-taupe-900: oklch(96% 0.002 20);
+      --color-taupe-950: oklch(98.6% 0.002 68);
+    }
+  }
+
+  body {
+    @apply text-taupe-800;
+  }
+}
+
 h1,
 h2,
 h3,
