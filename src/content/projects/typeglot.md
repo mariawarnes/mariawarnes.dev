@@ -2,12 +2,15 @@
 title: "Typeglot"
 slug: "typeglot"
 summary: "Translator keyboard for Android that turns everyday chats into language practice, plus its promotional website. Coming soon to Google Play."
-image: "/images/typeglot.webp"
+image: "https://typeglot.app/img/og-image.jpg"
+fallbackImage: "/images/typeglot.webp"
 imageAlt: "Typeglot social preview showing the headline 'Every message is practice' beside a phone using the keyboard"
 url: "https://typeglot.app"
 repo: "https://github.com/mariawarnes/typeglot-web"
 order: 1
 category: "App"
+themes:
+  - Languages
 tags:
   - Kotlin
   - Android

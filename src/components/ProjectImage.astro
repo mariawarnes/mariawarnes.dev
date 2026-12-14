@@ -1,0 +1,31 @@
+---
+import type { Project } from "../lib/projects";
+
+interface Props {
+  project: Project;
+  class?: string;
+  loading?: "lazy" | "eager";
+}
+
+const { project, class: className, loading = "lazy" } = Astro.props;
+const { image, imageAlt, fallbackImage } = project.data;
+const isRemote = /^https?:\/\//.test(image);
+// Hotlinked images fall back to the local copy if the source is unavailable.
+const onerror =
+  isRemote && fallbackImage
+    ? "this.onerror=null;this.src=this.dataset.fallback"
+    : undefined;
+---
+
+<img
+  src={image}
+  alt={imageAlt}
+  width="1200"
+  height="630"
+  loading={loading}
+  decoding="async"
+  referrerpolicy={isRemote ? "no-referrer" : undefined}
+  data-fallback={fallbackImage}
+  onerror={onerror}
+  class:list={["aspect-40/21 w-full object-cover", className]}
+/>

@@ -8,10 +8,12 @@ url: "https://www.nexusmods.com/skyrimspecialedition/mods/194591"
 repo: "https://github.com/mariawarnes/big-text"
 order: 7
 category: "Skyrim mod"
+themes:
+  - Gaming
+  - Accessibility
 tags:
   - C++
   - SKSE
-  - Accessibility
   - AI generated
 ---
 

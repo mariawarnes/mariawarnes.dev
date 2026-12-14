@@ -2,12 +2,15 @@
 title: "Subway Nutrition Calculator"
 slug: "subway-nutrition-calculator"
 summary: "Single-Page React App tool designed to provide a user-friendly alternative to the official Subway nutritional calculator."
-image: "/images/subway.webp"
+image: "https://submacros.co.uk/image.png"
+fallbackImage: "/images/subway.webp"
 imageAlt: "Subway Nutrition Calculator homepage design preview"
-url: "https://subway-nutrition-calculator.netlify.app"
+url: "https://submacros.co.uk"
 repo: "https://github.com/mariawarnes/subway-nutrition-calculator"
 order: 4
 category: "Website"
+themes:
+  - Food
 tags:
   - React
   - Typescript

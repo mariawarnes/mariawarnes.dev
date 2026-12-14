@@ -7,10 +7,12 @@ imageAlt: "Floating Threat Indicator title card with a horned warrior silhouette
 url: "https://www.nexusmods.com/skyrimspecialedition/mods/196484"
 order: 11
 category: "Skyrim mod"
+themes:
+  - Gaming
+  - Accessibility
 tags:
   - C++
   - SKSE
-  - Accessibility
   - AI generated
 ---
 

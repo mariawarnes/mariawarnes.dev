@@ -8,13 +8,20 @@ const projects = defineCollection({
     title: z.string(),
     slug: z.string().optional(),
     summary: z.string(),
+    /** A local path or a hotlinked URL, such as the project's og:image. */
     image: z.string(),
+    /** Local copy shown if a hotlinked image fails to load. */
+    fallbackImage: z.string().optional(),
     imageAlt: z.string(),
     url: z.string().url().optional(),
     repo: z.string().url().optional(),
     tags: z.array(z.string()).default([]),
     order: z.number().optional(),
     category: z.enum(["App", "Website", "Skyrim mod"]),
+    /** What the project is about, as opposed to what it is built with. */
+    themes: z
+      .array(z.enum(["Accessibility", "Food", "Gaming", "Languages", "TTRPGs"]))
+      .default([]),
   }),
 });
 

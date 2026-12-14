@@ -8,6 +8,8 @@ url: "https://openadventurecompendium.org"
 repo: "https://github.com/mariawarnes/open-adventure-compendium"
 order: 3
 category: "Website"
+themes:
+  - TTRPGs
 tags:
   - Astro
   - Typescript

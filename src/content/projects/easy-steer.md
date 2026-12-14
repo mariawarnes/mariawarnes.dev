@@ -8,10 +8,12 @@ url: "https://www.nexusmods.com/skyrimspecialedition/mods/193489"
 repo: "https://github.com/mariawarnes/easy-steer"
 order: 8
 category: "Skyrim mod"
+themes:
+  - Gaming
+  - Accessibility
 tags:
   - C++
   - SKSE
-  - Accessibility
   - AI generated
 ---
 
