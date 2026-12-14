@@ -3,7 +3,7 @@ title: "Fear Free"
 slug: "fear-free"
 summary: "Accessibility mod for Skyrim that replaces creatures that trigger common phobias, such as spiders, wolves, skeevers and skeletons, with harmless ones of matched difficulty."
 image: "/images/fear-free.webp"
-imageAlt: "Fear Free title card: swap out phobia triggers in Skyrim SE"
+imageAlt: "Fear Free title card showing a wolf silhouette swapping into a deer"
 url: "https://www.nexusmods.com/skyrimspecialedition/mods/195546"
 order: 12
 tags:

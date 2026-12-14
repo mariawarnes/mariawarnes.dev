@@ -14,4 +14,10 @@ tags:
   - AI assisted
 ---
 
-A short optional body can go here later if you want a project detail page.
+A single-page React app that works out the nutrition of a Subway order as you build it, as a friendlier alternative to the official calculator.
+
+- Full UK Signature and Savers presets, stored as JSON
+- Totals update in real time using React's useMemo hook
+- Accessible form controls built with Headless UI
+
+I wrote the app myself. AI helped optimise the code and enter the nutrition data.

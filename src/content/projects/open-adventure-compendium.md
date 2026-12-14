@@ -13,4 +13,9 @@ tags:
   - Tailwind
 ---
 
-A short optional body can go here later if you want a project detail page.
+An Astro web app for browsing tabletop roleplaying adventures, along with their characters, locations and encounters, from a Sanity content library.
+
+- Filter adventures by author, edition, theme, duration, recommended level and party size
+- Adventure pages link to their characters, locations, encounters and campaign guide references
+- Content comes from Sanity CMS through GROQ queries with typed helpers
+- React components add interactive filters and page tabs to the Astro pages
