@@ -9,6 +9,8 @@ url: "https://veganselectionbox.co.uk"
 repo: "https://github.com/mariawarnes/vegan-chocolate-tub"
 order: 2
 category: "Website"
+themes:
+  - Food
 tags:
   - JavaScript
   - Node.js

@@ -8,10 +8,12 @@ url: "https://mariawarnes.github.io/video-game-accessibility-guidelines/"
 repo: "https://github.com/mariawarnes/video-game-accessibility-guidelines"
 order: 5
 category: "Website"
+themes:
+  - Gaming
+  - Accessibility
 tags:
   - HTML
   - CSS
-  - Accessibility
   - AI generated
 ---
 

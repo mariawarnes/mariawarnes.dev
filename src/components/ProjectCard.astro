@@ -13,11 +13,11 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, summary, url, category } = project.data;
+const { title, summary, url, category, themes } = project.data;
 const projectPath = `/projects/${projectSlug(project)}/`;
 const tags = techTags(project);
 const ai = aiTag(project);
-const searchText = [title, summary, category, ...project.data.tags]
+const searchText = [title, summary, category, ...themes, ...project.data.tags]
   .join(" ")
   .toLowerCase();
 ---
@@ -28,6 +28,7 @@ const searchText = [title, summary, category, ...project.data.tags]
   data-search={searchText}
   data-category={category}
   data-tags={JSON.stringify(tags)}
+  data-themes={JSON.stringify(themes)}
   data-ai={ai ?? "none"}
 >
   <div class="overflow-hidden">
@@ -38,7 +39,10 @@ const searchText = [title, summary, category, ...project.data.tags]
   </div>
   <div class="flex flex-1 flex-col p-5">
     <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
-      <span class="uppercase tracking-wider text-taupe-500">{category}</span>
+      <span class="text-taupe-500">
+        <span class="uppercase tracking-wider">{category}</span>
+        {themes.map((theme) => <span> · {theme}</span>)}
+      </span>
       {
         ai && (
           <span class="rounded-full border border-taupe-400 px-2 py-0.5 text-taupe-600">

@@ -8,10 +8,12 @@ url: "https://www.nexusmods.com/skyrimspecialedition/mods/193217"
 repo: "https://github.com/mariawarnes/clear-sight"
 order: 9
 category: "Skyrim mod"
+themes:
+  - Gaming
+  - Accessibility
 tags:
   - C++
   - SKSE
-  - Accessibility
   - AI generated
 ---
 

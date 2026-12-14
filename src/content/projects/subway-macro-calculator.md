@@ -9,6 +9,8 @@ url: "https://subway-nutrition-calculator.netlify.app"
 repo: "https://github.com/mariawarnes/subway-nutrition-calculator"
 order: 4
 category: "Website"
+themes:
+  - Food
 tags:
   - React
   - Typescript

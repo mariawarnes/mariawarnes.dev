@@ -9,6 +9,8 @@ url: "https://typeglot.app"
 repo: "https://github.com/mariawarnes/typeglot-web"
 order: 1
 category: "App"
+themes:
+  - Languages
 tags:
   - Kotlin
   - Android

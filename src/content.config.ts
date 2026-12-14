@@ -18,6 +18,10 @@ const projects = defineCollection({
     tags: z.array(z.string()).default([]),
     order: z.number().optional(),
     category: z.enum(["App", "Website", "Skyrim mod"]),
+    /** What the project is about, as opposed to what it is built with. */
+    themes: z
+      .array(z.enum(["Accessibility", "Food", "Gaming", "Languages", "TTRPGs"]))
+      .default([]),
   }),
 });
 

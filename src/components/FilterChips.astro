@@ -1,0 +1,32 @@
+---
+interface Props {
+  name: string;
+  legend: string;
+  /** [value, label] pairs. An empty value means "no filter". */
+  options: [string, string][];
+}
+
+const { name, legend, options } = Astro.props;
+---
+
+<fieldset class="flex flex-wrap items-center gap-2">
+  <legend class="float-left mr-2 text-sm font-light text-taupe-600">
+    {legend}
+  </legend>
+  {
+    options.map(([value, label]) => (
+      <label class="cursor-pointer">
+        <input
+          type="radio"
+          name={name}
+          value={value}
+          checked={value === ""}
+          class="peer sr-only"
+        />
+        <span class="inline-block rounded-full border border-taupe-300 px-4 py-1.5 text-sm font-light text-taupe-600 transition peer-checked:border-taupe-800 peer-checked:bg-taupe-800 peer-checked:text-taupe-50 peer-focus-visible:ring-2 peer-focus-visible:ring-taupe-500 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-taupe-100 hover:border-taupe-500">
+          {label}
+        </span>
+      </label>
+    ))
+  }
+</fieldset>

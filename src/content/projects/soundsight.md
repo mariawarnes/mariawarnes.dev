@@ -8,10 +8,12 @@ url: "https://www.nexusmods.com/skyrimspecialedition/mods/193073"
 repo: "https://github.com/mariawarnes/skyrim-soundsight"
 order: 6
 category: "Skyrim mod"
+themes:
+  - Gaming
+  - Accessibility
 tags:
   - C++
   - SKSE
-  - Accessibility
   - AI generated
 ---
 

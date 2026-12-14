@@ -32,7 +32,7 @@ interface Props {
 
 const { project, previous, next } = Astro.props;
 const { Content } = await render(project);
-const { title, summary, image, tags, url, repo } = project.data;
+const { title, summary, image, tags, url, repo, category, themes } = project.data;
 const projectUrl = new URL(Astro.url.pathname, Astro.site).toString();
 const structuredData = {
   "@type": "CreativeWork",
@@ -43,7 +43,7 @@ const structuredData = {
   url: projectUrl,
   author: { "@id": `${Astro.site}#person` },
   sameAs: [url, repo].filter(Boolean),
-  keywords: tags,
+  keywords: [...themes, ...tags],
 };
 ---
 
@@ -62,6 +62,10 @@ const structuredData = {
       >
       <div class="grid gap-10 lg:grid-cols-2 lg:items-center">
         <div>
+          <p class="mb-4 text-xs text-taupe-500">
+            <span class="uppercase tracking-wider">{category}</span>
+            {themes.map((theme) => <span> · {theme}</span>)}
+          </p>
           <h1 class="text-4xl md:text-5xl">{title}</h1>
           <div class="w-12 h-0.5 my-8 bg-taupe-400"></div>
           <p class="max-w-xl">{summary}</p>

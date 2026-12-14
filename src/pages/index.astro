@@ -2,11 +2,13 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import SiteHeader from "../components/SiteHeader.astro";
+import FilterChips from "../components/FilterChips.astro";
 import { getSortedProjects, techTags } from "../lib/projects";
 import "../styles/global.css";
 
 const projects = await getSortedProjects();
 const categories = [...new Set(projects.map((p) => p.data.category))];
+const themes = [...new Set(projects.flatMap((p) => p.data.themes))].sort();
 const tagCounts = new Map<string, number>();
 for (const project of projects) {
   for (const tag of techTags(project)) {
@@ -59,7 +61,7 @@ const description =
             <input
               type="search"
               name="q"
-              placeholder="Try “accessibility” or “React”"
+              placeholder="Try “keyboard” or “React”"
               autocomplete="off"
               class="w-full rounded border border-taupe-300 bg-taupe-50 px-3 py-2 text-base text-taupe-800 placeholder:text-taupe-400 focus:border-taupe-500 focus:outline-none focus:ring-2 focus:ring-taupe-300"
             />
@@ -86,33 +88,34 @@ const description =
               <option value="none">No AI</option>
             </select>
           </label>
-          <fieldset class="col-span-2 md:col-span-3 flex flex-wrap items-center gap-2">
-            <legend class="sr-only">Project type</legend>
-            {
-              [["", "All"], ...categories.map((c) => [c, categoryLabels[c] ?? c])].map(
-                ([value, label]) => (
-                  <label class="cursor-pointer">
-                    <input
-                      type="radio"
-                      name="type"
-                      value={value}
-                      checked={value === ""}
-                      class="peer sr-only"
-                    />
-                    <span class="inline-block rounded-full border border-taupe-300 px-4 py-1.5 text-sm font-light text-taupe-600 transition peer-checked:border-taupe-800 peer-checked:bg-taupe-800 peer-checked:text-taupe-50 peer-focus-visible:ring-2 peer-focus-visible:ring-taupe-500 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-taupe-100 hover:border-taupe-500">
-                      {label}
-                    </span>
-                  </label>
+          <div class="col-span-2 md:col-span-3 flex flex-col gap-3">
+            <FilterChips
+              name="type"
+              legend="Type"
+              options={[
+                ["", "All"],
+                ...categories.map(
+                  (c): [string, string] => [c, categoryLabels[c] ?? c],
                 ),
-              )
-            }
-            <button
-              type="reset"
-              class="ml-auto text-sm font-light text-taupe-600 underline decoration-taupe-300 underline-offset-4 hover:text-taupe-800"
-            >
-              Clear filters
-            </button>
-          </fieldset>
+              ]}
+            />
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <FilterChips
+                name="theme"
+                legend="Theme"
+                options={[
+                  ["", "All"],
+                  ...themes.map((t): [string, string] => [t, t]),
+                ]}
+              />
+              <button
+                type="reset"
+                class="py-1.5 text-sm font-light text-taupe-600 underline decoration-taupe-300 underline-offset-4 hover:text-taupe-800"
+              >
+                Clear filters
+              </button>
+            </div>
+          </div>
         </form>
         <p
           id="project-count"
@@ -147,7 +150,7 @@ const description =
 
   if (form && count && empty) {
     const total = cards.length;
-    const fields = ["q", "tag", "ai", "type"] as const;
+    const fields = ["q", "tag", "ai", "type", "theme"] as const;
 
     // Restore filters from the URL, so a filtered view can be shared.
     const params = new URLSearchParams(location.search);
@@ -166,16 +169,24 @@ const description =
       const tag = String(data.get("tag") ?? "");
       const ai = String(data.get("ai") ?? "");
       const type = String(data.get("type") ?? "");
+      const theme = String(data.get("theme") ?? "");
       const words = q.split(/\s+/).filter(Boolean);
 
       let shown = 0;
       for (const card of cards) {
-        const { search = "", category, tags = "[]", ai: cardAi } = card.dataset;
+        const {
+          search = "",
+          category,
+          tags = "[]",
+          themes = "[]",
+          ai: cardAi,
+        } = card.dataset;
         const match =
           words.every((word) => search.includes(word)) &&
           (!tag || (JSON.parse(tags) as string[]).includes(tag)) &&
           (!ai || cardAi === ai) &&
-          (!type || category === type);
+          (!type || category === type) &&
+          (!theme || (JSON.parse(themes) as string[]).includes(theme));
         card.hidden = !match;
         if (match) shown++;
       }
