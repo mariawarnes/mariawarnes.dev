@@ -10,6 +10,7 @@ tags:
   - C++
   - SKSE
   - Accessibility
+  - AI generated
 ---
 
 Left and right turn the character, forward and back move along that heading, and the camera follows. First-person and third-person steering can be switched on or off separately.

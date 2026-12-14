@@ -10,6 +10,7 @@ tags:
   - C++
   - SKSE
   - Accessibility
+  - AI generated
 ---
 
 A native SKSE plugin that treats world materials during rendering, using game data to tell hostile actors, teammates and quest targets apart. Menus and the HUD are left untouched. Toggle it with Ctrl + Shift + H.

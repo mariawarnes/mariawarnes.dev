@@ -10,6 +10,7 @@ tags:
   - C++
   - SKSE
   - Accessibility
+  - AI generated
 ---
 
 Curved arcs and category icons show where sounds come from, with distinct cues for combat and creature types. Position, size, opacity, sensitivity and timing are all configurable.

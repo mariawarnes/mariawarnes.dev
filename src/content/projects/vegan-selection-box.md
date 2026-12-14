@@ -11,6 +11,7 @@ tags:
   - JavaScript
   - Node.js
   - GitHub Actions
+  - AI assisted
 ---
 
 Each chocolate is a small YAML file that can be edited through Pages CMS. A static build script generates the site, and scheduled GitHub Actions workflows check stock with shops and pull product data from Open Food Facts.

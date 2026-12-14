@@ -11,6 +11,7 @@ tags:
   - HTML
   - CSS
   - JavaScript
+  - AI generated
 ---
 
 A single static page with no build step, hosted on GitHub Pages. It includes cycling languages, a keyboard picker, a demo video with a pause control, a sticky mobile bar, a waitlist confirmation page and a privacy page.

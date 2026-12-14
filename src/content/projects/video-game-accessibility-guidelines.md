@@ -10,6 +10,7 @@ tags:
   - HTML
   - CSS
   - Accessibility
+  - AI assisted
 ---
 
 Each guideline names a barrier players face, then the features that remove it. They draw on the Xbox Accessibility Guidelines and on games across genres, from The Last of Us Part II to Celeste and Forza Motorsport.

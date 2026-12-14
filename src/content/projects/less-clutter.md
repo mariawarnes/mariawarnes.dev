@@ -9,6 +9,7 @@ order: 10
 tags:
   - C++
   - SKSE
+  - AI generated
 ---
 
 Items are matched by name or form from an editable list based on the Skyrim wiki's useless items. Player homes, quest items and anything the player drops are never touched.

@@ -10,6 +10,7 @@ tags:
   - C++
   - SKSE
   - Accessibility
+  - AI assisted
 ---
 
 An SKSE plugin that keeps existing fonts and translations, with layout fixes for item cards, journal panels, map labels, notifications and button prompts. The chosen size is saved between launches.
