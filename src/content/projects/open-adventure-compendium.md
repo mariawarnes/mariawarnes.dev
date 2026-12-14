@@ -6,6 +6,7 @@ image: "/images/oac.webp"
 imageAlt: "Open Adventure Compendium homepage design preview"
 url: "https://openadventurecompendium.org"
 repo: "https://github.com/mariawarnes/open-adventure-compendium"
+order: 3
 tags:
   - Astro
   - Typescript

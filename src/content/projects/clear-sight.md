@@ -1,0 +1,16 @@
+---
+title: "Clear Sight"
+slug: "clear-sight"
+summary: "High contrast accessibility mod for Skyrim that makes enemies, allies and quest targets stand out from the world."
+image: "/images/clear-sight.webp"
+imageAlt: "Clear Sight title card with a blue ally and a red enemy in front of a glowing yellow doorway"
+repo: "https://github.com/mariawarnes/clear-sight"
+order: 9
+tags:
+  - C++
+  - SKSE
+  - Accessibility
+  - AI generated
+---
+
+A native SKSE plugin that treats world materials during rendering, using game data to tell hostile actors, teammates and quest targets apart. Menus and the HUD are left untouched. Toggle it with Ctrl + Shift + H.

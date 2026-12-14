@@ -1,0 +1,15 @@
+---
+title: "Less Clutter"
+slug: "less-clutter"
+summary: "SKSE plugin for Skyrim that removes, or locks in place, useless items and empty containers from the world."
+image: "/images/less-clutter.webp"
+imageAlt: "Less Clutter title card: removes useless items and empty containers in Skyrim SE"
+repo: "https://github.com/mariawarnes/less-clutter"
+order: 10
+tags:
+  - C++
+  - SKSE
+  - AI generated
+---
+
+Items are matched by name or form from an editable list based on the Skyrim wiki's useless items. Player homes, quest items and anything the player drops are never touched.
