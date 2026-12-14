@@ -2,9 +2,9 @@
 title: "The Vegan Selection Box"
 slug: "vegan-selection-box"
 summary: "Festive site listing vegan and accidentally vegan wrapped chocolates for a homemade Christmas selection box, with where to buy each one and whether it's in stock."
-image: "https://veganselectionbox.co.uk/og.png"
+image: "https://veganselectionbox.co.uk/og.jpg"
 fallbackImage: "/images/vegan-selection-box.webp"
-imageAlt: "The Vegan Selection Box social preview with colourful wrapped chocolates on a dark green background"
+imageAlt: "The Vegan Selection Box social preview with colourful foil-wrapped sweets and pine sprigs on a dark green background"
 url: "https://veganselectionbox.co.uk"
 repo: "https://github.com/mariawarnes/vegan-chocolate-tub"
 order: 2
