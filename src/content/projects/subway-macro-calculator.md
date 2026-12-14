@@ -5,7 +5,7 @@ summary: "Single-Page React App tool designed to provide a user-friendly alterna
 image: "https://submacros.co.uk/image.png"
 fallbackImage: "/images/subway.webp"
 imageAlt: "Subway Nutrition Calculator homepage design preview"
-url: "https://subway-nutrition-calculator.netlify.app"
+url: "https://submacros.co.uk"
 repo: "https://github.com/mariawarnes/subway-nutrition-calculator"
 order: 4
 category: "Website"
